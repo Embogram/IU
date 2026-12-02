@@ -6,9 +6,9 @@ using UnityEngine;
 public class Laser : MonoBehaviour
 {
 
-    public float Speed;
+    public float Speed;//geschwindigkeit
 
-    private void Start()
+    private void Start()//zerstört den Laser nach 5sekunden
     {
         Destroy(gameObject, 5f);
     }
@@ -18,7 +18,7 @@ public class Laser : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)//treffer wird gemeldet projektil entfernt
     {
         other.SendMessage("Hit",1,SendMessageOptions.DontRequireReceiver);
         Destroy(gameObject);

@@ -4,18 +4,18 @@ using UnityEngine;
 
 public class LightPulse : MonoBehaviour
 {
-    public Light LightSource;
-    public float DownTime = 2f;
-    public float UpTime = 0.5f;
-    public float DownIntensity = 0.3f;
-    public float UpIntensity = 0.75f;
+    public Light LightSource;               //Lichtquelle
+    public float DownTime = 2f;             //dauer dunkel
+    public float UpTime = 0.5f;             //dauer hell  
+    public float DownIntensity = 0.3f;      //helligkeit dunkel
+    public float UpIntensity = 0.75f;       //helligkeit hell
     
 
-    void Start()
+    void Start()//startet endloss bei beginn
     {
         StartCoroutine(LightPingPong());
     }
-    IEnumerator LightPingPong()
+    IEnumerator LightPingPong()//wiederholt den wechsel zwischen Hell und dunkel
     {
         while (true)
         {

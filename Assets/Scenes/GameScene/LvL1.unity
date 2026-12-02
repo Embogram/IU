@@ -6502,6 +6502,10 @@ PrefabInstance:
       value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 5725061298653910817, guid: 449dd1b3ba0dc224f95d121c25c35850, type: 3}
+      propertyPath: Speed
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 5725061298653910817, guid: 449dd1b3ba0dc224f95d121c25c35850, type: 3}
       propertyPath: WispWay
       value: 
       objectReference: {fileID: 2091346651}

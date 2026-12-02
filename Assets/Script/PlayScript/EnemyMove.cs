@@ -6,18 +6,17 @@ using UnityEngine;
 public class EnemyMove : MonoBehaviour
 {
     public GameObject Player;
-    public float MoveSpeed = 4;
-    public float Lives = 1;
-    public float Rotation = 1;
-    private Vector3 playerPosition;
+    public float MoveSpeed = 4;     //geschwindigkeit
+    public float Lives = 1;         //Leben
+    private Vector3 playerPosition; //letzte position des Spielers 
 
-    public void Start()
+    public void Start()//suche beim start Spieler
     {
         
         Player = GameObject.FindGameObjectWithTag("Player");
     }
 
-    public void Update()
+    public void Update()//berechnet die position des Spielers und fliegt hin
     {
 
         playerPosition = Player.transform.position;
@@ -35,7 +34,7 @@ public class EnemyMove : MonoBehaviour
 
     }
 
-    public void Hit(int DMG)
+    public void Hit(int DMG)//bei treffer wird das Leben reduziert bei 0 wird er zerstört
     {
         Lives -= DMG;
 

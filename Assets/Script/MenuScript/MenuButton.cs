@@ -5,18 +5,18 @@ using UnityEngine.SceneManagement;
 
 public class MenuButton : MonoBehaviour
 {
-    public Color ActiveColor;
-    public float Scale;
+    public Color ActiveColor;       //Farbe wenn Maus gedrückt wird
+    public float Scale;             //Vergrösserung bei Berührung
 
-    private Vector3 baseScale;
-    private Vector3 activscale;
-    private Color baseColor;
-    private Transform mash;
-    private bool activate = false;
+    private Vector3 baseScale;      //Normale Größe
+    private Vector3 activscale;     //Vergrössert
+    private Color baseColor;        //Normale Farbe
+    private Transform mash;         //Der Knopf
+    private bool activate = false;  //Ob gedrückt ist
 
 
 
-    void Start()
+    void Start()// farbe und größe der Knöpfe
     {
         Cursor.visible = true;
         mash = transform.GetChild(0);
@@ -29,27 +29,27 @@ public class MenuButton : MonoBehaviour
     }
 
 
-    private void OnMouseEnter()
+    private void OnMouseEnter()//Maus über schalter vergössert und spielt ton
     {
         mash.localScale = activscale;
         GetComponent<AudioSource>().Play();
 
     }
 
-    private void OnMouseExit()
+    private void OnMouseExit()//maus weg wird wieder normal
     {
         mash.localScale = baseScale;
         mash.GetComponent<Renderer>().material.color = baseColor;
         activate = false;
     }
 
-    private void OnMouseDown()
+    private void OnMouseDown()//bei klick farbe wechsel 
     {
         mash.GetComponent<Renderer>().material.color = ActiveColor;
         activate = true;
     }
 
-    private void OnMouseUpAsButton()
+    private void OnMouseUpAsButton()//maustaste loslasen aktion wird ausgeführt
     {
 
         mash.GetComponent<Renderer>().material.color = baseColor;

@@ -10,10 +10,10 @@ public class PlayerMove : MonoBehaviour
     
     Vector3 playerPosition;
     
-    public float JumpVelocity;
+    public float JumpVelocity;      //geschwindigkeit sprung
 
-    public float FallMulti = 2.5f;
-    public float LowJumpMulti = 2f;
+    public float FallMulti = 2.5f;  //versterkung der schwerkraft wenn in der luft
+    public float LowJumpMulti = 2f; //versterkung wenn nur kutz auf leertaste gedrückt wird
 
     public float Speed;
     private Vector3 inputVector;
@@ -28,7 +28,7 @@ public class PlayerMove : MonoBehaviour
         
     }
 
-    private void Update()
+    private void Update()//sprung nur wen leertaste gedrückt wird und figur am boden steht
     {
 
 
@@ -49,7 +49,7 @@ public class PlayerMove : MonoBehaviour
 
 
 
-        Debug.DrawRay(GetComponent<Rigidbody>().position, Vector3.down,Color.red);
+        Debug.DrawRay(GetComponent<Rigidbody>().position, Vector3.down,Color.red);//erzeugt eine line zum boden war nur für deebuging
         bool isGrounded()
         {
             return Physics.Raycast(GetComponent<Rigidbody>().position + Vector3.up, Vector3.down, 2f);

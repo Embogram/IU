@@ -6,11 +6,11 @@ using UnityEngine.SceneManagement;
 
 public class Move : MonoBehaviour
 {
-    private Vector3 inputVector;
-    private Vector3 moveVector;
-    public float Speed = 2f;
+    private Vector3 inputVector;    //eingabe der horizontalachse
+    private Vector3 moveVector;     //bewegungs geschwindigkeit
+    public float Speed = 2f;        //laufgeschwindigkeit
 
-    private void Update()
+    private void Update()// liest die eingabe und setzt die geschwindigkeit
     {
 
         inputVector.x = Input.GetAxis("Horizontal");
@@ -29,10 +29,11 @@ public class Move : MonoBehaviour
 
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter(Collider other)//bei berührung mit feind,fall oder boss ladet Gameover screen
     {
         if (other.transform.tag== "Enemy")
         {
+            LastGameScene.lastLoadedSceneIndex = SceneManager.GetActiveScene().buildIndex;
             SceneManager.LoadScene(4);
         }
         

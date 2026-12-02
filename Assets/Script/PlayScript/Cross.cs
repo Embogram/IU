@@ -7,44 +7,44 @@ using UnityEngine.SceneManagement;
 public class Cross : MonoBehaviour
 {
 
-    public GameObject Crosshair;
+    public GameObject Crosshair;//Fadenkreuz
     
     public GameObject player; // is Wisp
-    public GameObject BulletPrefab;
-    public GameObject BulletStart;
+    public GameObject BulletPrefab;//vorlage projektil
+    public GameObject BulletStart;//abschusspunkt Projektil
 
-    public float BulletSpeed = 60.0f;
+    public float BulletSpeed = 60.0f;//geschwindigkeit 
 
-    private Vector3 target;
+    private Vector3 target;   //ziel position
 
-    private float laserTime = 1;
-    private float fireRate = 1;
+    private float laserTime = 1;    //zeit zum letzten schuss
+    private float fireRate = 0.5f;  //schussintervall
 
 
 
-    void Start()
+    void Start()//mauszeiger verschwindet
     {
         Cursor.visible = false;
 
     }
 
 
-    void Update()
+    void Update()//mausposition im Bildschirm
     {
         target = transform.GetComponent<Camera>()
             .ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, transform.position.z));
         Crosshair.transform.position = new Vector2(target.x, target.y);
-
+        //wisp dreht sich zur mausposition
         Vector3 difference = target - player.transform.position;
         float rotationZ = Mathf.Atan2(difference.y, difference.x) * Mathf.Rad2Deg;
         player.transform.rotation = Quaternion.Euler(0.0f, 0.0f, rotationZ);
 
-
+        //schussintervall 
         if (laserTime < fireRate)
         {
             laserTime += Time.deltaTime;
         }
-        else if (Input.GetMouseButton(0))
+        else if (Input.GetMouseButton(0))//maus drücken schuss in zielrichtung
         {
 
             float distance = difference.magnitude;
@@ -54,8 +54,8 @@ public class Cross : MonoBehaviour
             laserTime = 0;
 
         }
-
-        void fireBullet(Vector2 direction, float rotationZ)
+        
+        void fireBullet(Vector2 direction, float rotationZ)//erzeugt ein projektil
         {
             GameObject b = Instantiate(BulletPrefab) as GameObject;
             b.transform.position = BulletStart.transform.position;
@@ -63,7 +63,7 @@ public class Cross : MonoBehaviour
             b.GetComponent<Rigidbody>().linearVelocity = direction * BulletSpeed;
         }
 
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape))//esc zurück ins hauptmenü
         {
             SceneManager.LoadScene(0);
         }

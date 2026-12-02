@@ -5,21 +5,21 @@ using UnityEngine.SceneManagement;
 
 public class Boss : MonoBehaviour
 {
-    public float Speed;
-    public float live = 10;
+    public float Speed;         // Geschwindigkeit
+    public float live = 10;     //Leben 
 
     private Rigidbody rb;
     private Vector3 position;
 
     
-    void Start()
+    void Start()//Startposition
     {
         rb = GetComponent<Rigidbody>();
         position = rb.position;
     }
 
-    // Update is called once per frame
-    void Update()
+    
+    void Update()//Boss sucht sich eine neue Position und bewegt sich hin
     {
         if (rb.position == position)
         {
@@ -34,7 +34,7 @@ public class Boss : MonoBehaviour
 
     }
 
-    public void Hit(int DMG)
+    public void Hit(int DMG)//entfernt Lebenspunkte vom Boss bei Tod kommt abschluss Bildschirm
     {
         live -= DMG;
 

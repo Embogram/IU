@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class EnemySpawn : MonoBehaviour
 {
-    public GameObject Enemy;
+    public GameObject Enemy; //Vorlage Gegner
 
-    public float SpawnTime;
-    public float Border = 14f;
+    public float SpawnTime; //zeit zwischen den Spawnen
+    public float Border = 14f;  //Bereich für die Höhe
 
 
-    void Start()
+    void Start()//startet Spawn des ersten gegeners
     {
         InvokeRepeating("SpawnEnemy",SpawnTime, SpawnTime);
 
@@ -18,8 +18,8 @@ public class EnemySpawn : MonoBehaviour
         
     }
 
-    // Update is called once per frame
-    void SpawnEnemy()
+    
+    void SpawnEnemy()//erzeugt den gegner auf zufälliger y position
     {
         
         Vector3 SpawPosition = transform.position;
